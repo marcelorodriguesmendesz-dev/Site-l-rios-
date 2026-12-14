@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9ed">
+<title>Vários lírios para o meu Delírio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600&display=swap');
+:root{--ink:#49343e;--muted:#826b75;--rose:#c87991;--rose2:#e8b8c5;--cream:#fffaf7;--lilac:#d9c8e8;--green:#829b82}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+button{font:inherit}
+.cover{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:30px;background:radial-gradient(circle at 20% 20%,#fff 0,transparent 35%),linear-gradient(145deg,#f9e9ed,#f5edf6 55%,#f8f0e8)}
+.cover:before,.cover:after{content:"✿";position:absolute;color:#d8a4b4;opacity:.35;font-size:clamp(100px,20vw,230px);pointer-events:none}
+.cover:before{top:4%;left:5%;transform:rotate(-18deg)}.cover:after{right:4%;bottom:2%;color:#a99ac5;transform:rotate(20deg)}
+.cover-inner{text-align:center;z-index:1;width:min(100%,520px)}
+.eyebrow{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.cover h1{font:italic 500 clamp(2rem,6vw,3.2rem)/1.15 'Playfair Display',serif;margin:14px 0 30px}
+.envelope-button{border:0;background:none;cursor:pointer;padding:0;display:block;margin:0 auto;filter:drop-shadow(0 18px 18px #9a65742c);animation:float 3.6s ease-in-out infinite;transition:transform .35s}
+.envelope-button:hover{transform:translateY(-7px) rotate(-1deg)}
+.envelope{width:min(72vw,310px);height:205px;position:relative;background:#d99caf;border-radius:5px;overflow:hidden;border:1px solid #c98da0}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#efc5cf 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#e9b7c4 50%) right/50% 100% no-repeat}
+.envelope-flap{position:absolute;z-index:2;left:0;top:0;width:0;height:0;border-left:155px solid transparent;border-right:155px solid transparent;border-top:112px solid #e9bac6;transform-origin:top;transition:transform .8s ease;filter:drop-shadow(0 3px 2px #9f63704a)}
+.seal{position:absolute;z-index:3;left:50%;top:53%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#a95e77;color:#fff4f3;display:grid;place-items:center;font:1.6rem 'Playfair Display';box-shadow:0 3px 9px #8d4c6238}
+.envelope-note{position:absolute;z-index:1;left:10%;right:10%;top:18%;height:65%;background:#fff8f2;border-radius:3px;display:grid;place-items:center;font:italic 1.1rem 'Playfair Display';color:#a35e76}
+.hint{margin:25px 0 0;color:var(--muted);font-size:.9rem}
+.cover.opening .envelope-flap{transform:rotateX(180deg);z-index:0}
+.cover.opening .seal{opacity:0;transition:opacity .2s}
+.cover.opening .envelope-button{animation:none;transform:translateY(-15px) scale(1.03)}
+#experience{display:none}
+#experience.visible{display:block;animation:fadeUp .9s both}
+.hero{min-height:82svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:80px 20px;background:linear-gradient(160deg,#fff8f5,#f7e9f0 55%,#f0eafa)}
+.hero h2{font:italic 500 clamp(2.7rem,8vw,5.8rem)/1.03 'Playfair Display',serif;max-width:900px;margin:18px auto}
+.hero h2 span{color:#b66e89}
+.hero p{color:var(--muted);letter-spacing:.08em}
+.flower-field{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flower{position:absolute;top:-70px;font-size:var(--size,30px);animation:fall var(--duration,7s) linear forwards;opacity:.92;filter:drop-shadow(0 4px 4px #6c455522)}
+.section{padding:95px 22px;max-width:1000px;margin:auto}
+.section-heading{text-align:center;margin-bottom:48px}
+.kicker{text-transform:uppercase;letter-spacing:.22em;font-size:.7rem;color:var(--rose)}
+h3{font:500 clamp(2rem,5vw,3.1rem) 'Playfair Display',serif;margin:10px 0;color:#624451}
+.intro{max-width:570px;margin:0 auto;color:var(--muted);line-height:1.8}
+.playlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.track{background:#fff;border:1px solid #f0e2e5;border-radius:16px;padding:17px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 24px #84576b0b}
+.album{width:58px;height:58px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#e9c1ce,#c9b9dc);font-size:1.5rem}
+.track strong{display:block;font:500 1.05rem 'Playfair Display';margin-bottom:4px}
+.track small{color:var(--muted)}
+.track a{margin-left:auto;color:#a85e79;text-decoration:none;font-size:1.2rem;padding:8px}
+.track a:hover{transform:scale(1.12)}
+.note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:20px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;margin:65px 0}
+.story:nth-of-type(even) .photo{order:2}
+.story-copy{font:500 clamp(1.4rem,3vw,2rem)/1.45 'Playfair Display',serif}
+.story-copy p{font:400 1rem/1.9 'DM Sans',sans-serif;color:var(--muted);margin-top:18px}
+.photo{aspect-ratio:4/5;border-radius:180px 180px 18px 18px;background:linear-gradient(145deg,#f2dce2,#e9e2f1);border:8px solid #fff;box-shadow:0 15px 45px #8c62721a;display:grid;place-items:center;text-align:center;color:#987b88;padding:25px;overflow:hidden;position:relative}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.photo.has-image img{display:block}
+.photo span{font-size:.9rem;line-height:1.6}
+.photo em{font:2.6rem 'Caveat';display:block;color:#a56e84;margin-bottom:10px}
+.declaration{background:linear-gradient(145deg,#f4e5eb,#eee8f5);padding:100px 22px;text-align:center}
+.declaration .letter{max-width:700px;margin:auto;background:#fffaf6;padding:clamp(28px,7vw,65px);box-shadow:0 15px 50px #77576815;border:1px solid #f0e0e4}
+.declaration h3{font-style:italic}
+.declaration p{font:1.1rem/2 'Playfair Display',serif;color:#715866}
+.signature{font:2rem 'Caveat';color:#ad6b85;margin-top:28px}
+footer{text-align:center;padding:28px;color:#a28a94;font-size:.78rem;letter-spacing:.08em}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes fall{to{transform:translate(var(--drift,30px),110vh) rotate(500deg);opacity:.15}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:650px){.story{grid-template-columns:1fr;gap:25px;margin:48px 0}.story:nth-of-type(even) .photo{order:0}.photo{max-width:330px;width:100%;margin:auto;aspect-ratio:5/4;border-radius:18px}.section{padding:72px 20px}.hero{min-height:70svh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="eyebrow">uma pequena surpresa</div>
+    <h1>Tem algo que eu<br>guardei para você.</h1>
+    <button class="envelope-button" id="openLetter" aria-label="Abrir a carta">
+      <div class="envelope">
+        <div class="envelope-note">Com carinho, para você</div>
+        <div class="envelope-flap"></div>
+        <div class="seal">♡</div>
+      </div>
+    </button>
+    <p class="hint">Toque na carta para abrir</p>
+  </div>
+</header>
+
+<main id="experience">
+  <section class="hero">
+    <div class="flower-field" id="flowerField"></div>
+    <div style="position:relative;z-index:1">
+      <div class="eyebrow">para alguém especial</div>
+      <h2>Vários lírios<br>para o meu <span>Delírio.</span></h2>
+      <p>Porque algumas pessoas merecem flores — e muito mais.</p>
+    </div>
+  </section>
+
+  <section class="section" id="playlist">
+    <div class="section-heading">
+      <div class="kicker">aperte o play</div>
+      <h3>Uma trilha para nós</h3>
+      <p class="intro">Toda história tem uma trilha sonora. Aqui ficam algumas músicas que, por enquanto, guardam o lugar das nossas.</p>
+    </div>
+    <div class="playlist">
+      <article class="track"><div class="album">♫</div><div><strong>Uma música especial</strong><small>Artista — adicionar depois</small></div><a href="#" aria-label="Adicionar link da música">↗</a></article>
+      <article class="track"><div class="album">♪</div><div><strong>Aquela que lembra você</strong><small>Artista — adicionar depois</small></div><a href="#" aria-label="Adicionar link da música">↗</a></article>
+      <article class="track"><div class="album">♫</div><div><strong>Mais uma da nossa história</strong><small>Artista — adicionar depois</small></div><a href="#" aria-label="Adicionar link da música">↗</a></article>
+    </div>
+    <p class="note">Os links e as músicas podem ser trocados quando escolhermos a playlist.</p>
+  </section>
+
+  <section class="section" id="historia">
+    <div class="section-heading">
+      <div class="kicker">um pouco de nós</div>
+      <h3>Pequenos pedaços de uma história</h3>
+      <p class="intro">Entre lembranças, detalhes e momentos, algumas coisas merecem ficar guardadas.</p>
+    </div>
+    <article class="story">
+      <label class="photo"><img alt="Nossa primeira lembrança"><span><em>Uma lembrança</em>Clique aqui para adicionar uma foto</span><input type="file" accept="image/*" aria-label="Adicionar primeira foto" onchange="previewPhoto(this)"></label>
+      <div class="story-copy">Tem encontros que chegam de mansinho.<p>Às vezes, uma conversa simples acaba se tornando uma lembrança que a gente leva com carinho. Aqui vamos colocar o começo da nossa história.</p></div>
+    </article>
+    <article class="story">
+      <label class="photo"><img alt="Um momento especial"><span><em>Um momento nosso</em>Clique aqui para adicionar uma foto</span><input type="file" accept="image/*" aria-label="Adicionar segunda foto" onchange="previewPhoto(this)"></label>
+      <div class="story-copy">E, no meio dos dias comuns, existem momentos que brilham.<p>Uma risada, um olhar, uma brincadeira ou qualquer detalhe que talvez pareça pequeno para o mundo, mas significa muito para nós.</p></div>
+    </article>
+    <article class="story">
+      <label class="photo"><img alt="Outra lembrança especial"><span><em>Para guardar</em>Clique aqui para adicionar uma foto</span><input type="file" accept="image/*" aria-label="Adicionar terceira foto" onchange="previewPhoto(this)"></label>
+      <div class="story-copy">Que ainda existam muitas páginas por escrever.<p>Essa parte fica reservada para tudo aquilo que ainda vamos viver — sem pressa, do nosso jeito.</p></div>
+    </article>
+  </section>
+
+  <section class="declaration">
+    <div class="letter">
+      <div class="kicker">antes de terminar...</div>
+      <h3>Uma última coisa</h3>
+      <p>Se eu pudesse transformar carinho em flores, esta página seria um jardim inteiro. Por enquanto, deixo estas palavras como um pequeno jeito de dizer que você é especial e que sua presença faz diferença.</p>
+      <p>Que nunca faltem motivos para sorrir, beleza nos dias simples e lírios pelo caminho.</p>
+      <div class="signature">Com carinho, de alguém que pensou em você ♡</div>
+    </div>
+  </section>
+  <footer>feito com carinho · e com muitos lírios</footer>
+</main>
+<script>
+const cover=document.getElementById('cover');
+const experience=document.getElementById('experience');
+document.getElementById('openLetter').addEventListener('click',()=>{
+  if(cover.classList.contains('opening')) return;
+  cover.classList.add('opening');
+  setTimeout(()=>{
+    cover.style.display='none';
+    experience.classList.add('visible');
+    document.getElementById('flowerField').innerHTML='';
+    const flowers=['🌷','💐','🌸','🌺','🪷','🌼','🌻'];
+    for(let i=0;i<34;i++){
+      const f=document.createElement('span');
+      f.className='flower';
+      f.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+      f.style.left=Math.random()*100+'%';
+      f.style.setProperty('--size',(20+Math.random()*28)+'px');
+      f.style.setProperty('--duration',(5+Math.random()*6)+'s');
+      f.style.setProperty('--drift',(-70+Math.random()*140)+'px');
+      f.style.animationDelay=(Math.random()*2)+'s';
+      document.getElementById('flowerField').appendChild(f);
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  },950);
+});
+function previewPhoto(input){
+  const file=input.files&&input.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const label=input.closest('.photo');
+    label.querySelector('img').src=e.target.result;
+    label.classList.add('has-image');
+    label.querySelector('span').style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
